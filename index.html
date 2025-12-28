@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+     body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: white;
+        }
+
+        .card {
+            width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .input-area {
+            display: flex;
+            align-items: center;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid gray;
+            margin-right: 10px;
+        }
+
+        .btn-group {
+            display: flex;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .btn-tambah {
+            background: green;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .btn-muat {
+            background:blue;
+        }
+
+        .btn-hapus {
+            background: red;
+            border-radius: 0 5px 5px 0;
+        }
+
+        ul {
+            margin-top: 20px;
+        }
+
+        li {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>To Do List</h2>
+
+    <div class="input-area">
+        <input type="text" id="todoInput" placeholder="Masukkan kegiatan">
+        <button class="btn-tambah" onclick="tambahTodo()">Tambah</button>
+        <button class="btn-muat" onclick="muatData()">Muat Data</button>
+        <button class="btn-hapus" onclick="hapusData()">Hapus Data</button>
+    </div>
+
+    <ul id="todoList"></ul>
+</div>
+
+<script>
+    let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+    function renderTodo() {
+        const list = document.getElementById("todoList");
+        list.innerHTML = "";
+        todos.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent = item;
+            list.appendChild(li);
+        });
+    }
+
+    function tambahTodo() {
+        const input = document.getElementById("todoInput");
+        if (input.value === "") return;
+
+        todos.push(input.value);
+        localStorage.setItem("todos", JSON.stringify(todos));
+        input.value = "";
+        renderTodo();
+    }
+    function muatData() {
+        todos = JSON.parse(localStorage.getItem("todos")) || [];
+        renderTodo();
+    }
+
+    function hapusData() {
+        localStorage.removeItem("todos");
+        todos = [];
+        renderTodo();
+    }
+
+    renderTodo();
+</script>
+
+</body>
+</html>
